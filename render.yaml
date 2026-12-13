@@ -1,0 +1,29 @@
+services:
+  - type: worker
+    name: elitenumstore-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: elitenumstore
+      - key: ADMIN_IDS
+        sync: false
+      - key: UPI_ID
+        sync: false
+      - key: UPI_NAME
+        value: EliteNumStore
+      - key: SUPPORT_USERNAME
+        sync: false
+      - key: MIN_RECHARGE
+        value: "50"
+      - key: MAX_RECHARGE
+        value: "50000"
+      - key: REFERRAL_BONUS
+        value: "10"
